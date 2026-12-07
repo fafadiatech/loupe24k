@@ -21,7 +21,7 @@ Technical reference for developers working on the Loupe 24K ERPNext customizatio
 
 ```
 loupe24k/
-├── Dockerfile                   # Extends frappe/erpnext:${FRAPPE_BRANCH} (default version-16), pip-installs loupe24k
+├── Dockerfile                   # Extends frappe/erpnext:${FRAPPE_BRANCH} (default v16.62.0), pip-installs loupe24k
 ├── docker-compose.yml           # Full-stack service definition
 ├── Makefile                     # Dev workflow shortcuts
 ├── .env                         # Local secrets (gitignored)
@@ -359,8 +359,8 @@ make build && make restart
 
 ## Switching ERPNext Version (v16 default / v15 fallback)
 
-Loupe 24K targets ERPNext/Frappe **v16** by default. The base image is parameterized so you
-can fall back to **v15** without touching code:
+Loupe 24K targets ERPNext/Frappe **v16.62.0** (pinned) by default. The base image is
+parameterized so you can fall back to **v15** without touching code:
 
 1. Edit `.env`:
    ```
@@ -372,8 +372,8 @@ can fall back to **v15** without touching code:
 3. Recreate the site against the new image: `make nuke && make install` (or `make reset-site`
    if you just want to rebuild the site on the existing containers).
 
-To go back to v16, restore `ERPNEXT_VERSION`/`FRAPPE_VERSION` to `version-16` and
-`CUSTOM_TAG` to `v16`, then rebuild.
+To go back to v16, restore `ERPNEXT_VERSION`/`FRAPPE_VERSION` to `v16.62.0` and
+`CUSTOM_TAG` to `v16.62.0`, then rebuild.
 
 `CUSTOM_TAG` just namespaces the locally-built Docker image tag so v15 and v16 builds don't
 collide on your machine — `ERPNEXT_VERSION`/`FRAPPE_VERSION` are what actually select the

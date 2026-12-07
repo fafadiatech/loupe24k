@@ -1,6 +1,6 @@
 # Custom ERPNext image with loupe24k app bundled in
-# Defaults to ERPNext v16; override with --build-arg FRAPPE_BRANCH=version-15 to target v15.
-ARG FRAPPE_BRANCH=version-16
+# Defaults to ERPNext v16.62.0 (pinned); override with --build-arg FRAPPE_BRANCH=version-15 to target v15.
+ARG FRAPPE_BRANCH=v16.62.0
 FROM frappe/erpnext:${FRAPPE_BRANCH}
 
 USER root
